@@ -1,43 +1,59 @@
+#include "cli/CommandParser.h"
+#include "cpu/CpuMonitor.h"
+#include <cstdlib>
 #include <iostream>
-#include "cli/CommandParser.h" 
 
-int main(int args, char *argv[])
-{
+void printCpuInfo(const lperf::CpuInfo &info) {
+  std::cout << "User		:" << info.user << '\n';
+  std::cout << "Nice		:" << info.nice << '\n';
+  std::cout << "System		:" << info.system << '\n';
+  std::cout << "Idle		:" << info.idle << '\n';
+  std::cout << "Iowait		:" << info.iowait << '\n';
+  std::cout << "Irq		:" << info.irq << '\n';
+  std::cout << "Softirq		:" << info.softirq << '\n';
+  std::cout << "Steal		:" << info.steal << '\n';
+  std::cout << "Guest		:" << info.guest << '\n';
+  std::cout << "GuestNice	:" << info.guestNice << '\n';
+}
 
-	
+int main(int argc, char *argv[]) {
+  // std::cout<< "Linux Performance Toolkit  (iperf)\n";
+  lperf::CommandParser parser;
+  lperf::Command command = parser.Parse(argc, argv);
 
-	//std::cout<< "Linux Performance Toolkit  (iperf)\n"; 
+  switch (command) {
+  case lperf::Command::Cpu: {
+    // std::cout << "CPU command selected\n";
+    lperf::CpuMonitor cpu;
+    const lperf::CpuInfo info = cpu.Collect();
+    printCpuInfo(info);
+    break;
+  }
+  case lperf::Command::Memory: {
+    std::cout << "Memory command selected\n";
+    break;
+  }
+  case lperf::Command::Disk: {
+    std::cout << "Disk command selected\n";
+    break;
+  }
+  case lperf::Command::Help: {
+    std::cout << "Help command selected\n";
+    break;
+  }
+  case lperf::Command::Version: {
+    std::cout << "Version command selected\n";
+    break;
+  }
+  case lperf::Command::Invalid: {
+    std::cout << "Invalid command\n";
+    break;
+  }
+  default: {
+    std::cout << "Unknown command\n";
+    return EXIT_FAILURE;
+  }
+  }
 
-	lperf::CommandParser parser;
-
-	switch (parser.Parse(args, argv))
-	{
-		case lperf::Command::Cpu:
-			std::cout << "CPU command selected\n";
-			break;
-		case lperf::Command::Memory:
-			std::cout << "Memory command selected\n";
-			break;
-		case lperf::Command::Disk:
-			std::cout << "Disk command selected\n";
-			break;
-		case lperf::Command::Help:
-			lperf::CommandParser::PrintHelp();
-			break;
-		case lperf::Command::Version:
-			lperf::CommandParser::PrintVersion();
-			break;
-		default:
-			std::cout << "Unknown command\n";
-			//lperf::CommandParser::PrintHelp();
-			return EXIT_FAILURE;
-
-	}
-
-
-
-
-
-	return EXIT_SUCCESS;
-	 
+  return EXIT_SUCCESS;
 }

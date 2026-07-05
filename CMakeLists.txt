@@ -14,11 +14,8 @@ include_directories(include)
 
 add_executable(
     lperf
-
     src/main.cpp
-
     src/cli/CommandParser.cpp
-
     src/cpu/CpuMonitor.cpp
     src/memory/MemoryMonitor.cpp
     src/disk/DiskMonitor.cpp
