@@ -19,6 +19,8 @@ add_executable(
     src/cpu/CpuMonitor.cpp
     src/memory/MemoryMonitor.cpp
     src/disk/DiskMonitor.cpp
+    src/common/PrintUtils.cpp
+    src/common/Version.cpp
 )
 
 target_compile_options(lperf PRIVATE

@@ -17,6 +17,8 @@ struct CpuInfo {
 class CpuMonitor {
 public:
   CpuInfo Collect() const;
+
+  double CalculateUsage(const CpuInfo &first, const CpuInfo &second) const;
 };
 
 } // namespace lperf
