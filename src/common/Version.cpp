@@ -2,6 +2,6 @@
 
 namespace lperf {
 
-std::string GetVersion() { return "0.2.0"; }
+std::string GetVersion() { return "0.3.0"; }
 
 } // namespace lperf

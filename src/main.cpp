@@ -10,7 +10,10 @@
 
 namespace {
 
+void clearScreen() { std::cout << "\033[2J\033[H"; }
+
 void RunCpuOnce(lperf::CpuMonitor &cpu) {
+
   const lperf::CpuInfo first = cpu.Collect();
 
   std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -20,15 +23,18 @@ void RunCpuOnce(lperf::CpuMonitor &cpu) {
   const double usage = cpu.CalculateUsage(first, second);
 
   std::cout << std::fixed << std::setprecision(2);
-  std::cout << "CPU usage: " << usage << "%\n\n";
+  std::cout << "Linux Performance Toolkit (lperf)\n";
+  std::cout << "=================================\n\n";
+  std::cout << "CPU Usage : " << usage << "%\n\n";
 
   lperf::PrintCpuInfo(second);
 }
 void RunCpuWatch(lperf::CpuMonitor &cpu) {
 
   while (true) {
+    clearScreen();
     RunCpuOnce(cpu);
-    std::cout << "\n";
+    std::cout << '\n';
   }
 }
 } // namespace
