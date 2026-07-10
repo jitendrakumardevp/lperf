@@ -1,28 +1,21 @@
 #pragma once
-
 #include <string>
 
-namespace lperf
-{
+namespace lperf {
 
-enum class Command
-{
-    Cpu,
-    Memory,
-    Disk,
-    Help,
-    Version,
-    Invalid
+enum class Command { Cpu, Memory, Disk, Help, Version, Invalid };
+
+struct ParsedCommand {
+  Command command = Command::Invalid;
+  bool watch = false;
+
+  bool hasError = false;
+  std::string errorMessage;
 };
 
-class CommandParser
-{
+class CommandParser {
 public:
-    Command Parse(int argc, char* argv[]) const;
-
-    static void PrintHelp();
-
-    static void PrintVersion();
+  ParsedCommand Parse(int argc, char *argv[]) const;
 };
 
-}
+} // namespace lperf

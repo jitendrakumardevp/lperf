@@ -1,49 +1,56 @@
 #include "cli/CommandParser.h"
-
 #include <iostream>
 
-namespace lperf
-{
+namespace lperf {
 
-Command CommandParser::Parse(int argc, char* argv[]) const
-{
-    if (argc < 2)
-        return Command::Help;
+ParsedCommand CommandParser::Parse(int argc, char *argv[]) const {
 
-    std::string cmd = argv[1];
+  ParsedCommand result;
 
-    if (cmd == "cpu")
-        return Command::Cpu;
+  if (argc < 2) {
+    result.command = Command::Help;
+    return result;
+  }
 
-    if (cmd == "mem")
-        return Command::Memory;
+  std::string cmd = argv[1];
 
-    if (cmd == "disk")
-        return Command::Disk;
+  if (cmd == "cpu") {
+    result.command = Command::Cpu;
+    if (argc >= 3) {
+      const std::string option = argv[2];
 
-    if (cmd == "--help" || cmd == "-h")
-        return Command::Help;
+      if (option == "--watch") {
+        result.watch = true;
+      } else {
+        result.hasError = true;
+        result.errorMessage = "Unknown option: " + option;
+      }
+    }
+    return result;
+  }
 
-    if (cmd == "--version")
-        return Command::Version;
+  if (cmd == "mem") {
+    result.command = Command::Memory;
+    return result;
+  }
 
-    return Command::Invalid;
+  if (cmd == "disk") {
+
+    result.command = Command::Disk;
+    return result;
+  }
+  if (cmd == "--help" || cmd == "-h") {
+    result.command = Command::Help;
+    return result;
+  }
+
+  if (cmd == "--version") {
+    result.command = Command::Version;
+    return result;
+  }
+
+  result.command = Command::Invalid;
+  return result;
 }
 
-void CommandParser::PrintHelp()
-{
-    std::cout
-        << "Usage:\n"
-        << "  lperf cpu\n"
-        << "  lperf mem\n"
-        << "  lperf disk\n"
-        << "  lperf --help\n"
-        << "  lperf --version\n";
-}
-
-void CommandParser::PrintVersion()
-{
-    std::cout << "lperf v0.1.0\n";
-}
-
-}
+} // namespace lperf

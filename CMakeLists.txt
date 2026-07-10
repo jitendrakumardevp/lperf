@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     lperf
-    VERSION 0.1.0
-    DESCRIPTION "Linux Performance Toolkit"
+    VERSION 0.2.0
+    DESCRIPTION "Linux Performance Toolkit (lperf)"
     LANGUAGES CXX
 )
 
@@ -21,6 +21,7 @@ add_executable(
     src/disk/DiskMonitor.cpp
     src/common/PrintUtils.cpp
     src/common/Version.cpp
+    src/common/Help.cpp
 )
 
 target_compile_options(lperf PRIVATE
