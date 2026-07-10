@@ -23,7 +23,7 @@ ParsedCommand CommandParser::Parse(int argc, char *argv[]) const {
         result.watch = true;
       } else {
         result.hasError = true;
-        result.errorMessage = "Unknown option: " + option;
+        result.errorMessage = "Error: Unknown option '" + option + "'";
       }
     }
     return result;
@@ -50,6 +50,8 @@ ParsedCommand CommandParser::Parse(int argc, char *argv[]) const {
   }
 
   result.command = Command::Invalid;
+  result.hasError = true;
+  result.errorMessage = "Error: Unknown command '" + cmd + "'";
   return result;
 }
 

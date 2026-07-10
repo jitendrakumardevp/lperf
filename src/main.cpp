@@ -37,12 +37,14 @@ int main(int argc, char *argv[]) {
 
   lperf::CommandParser parser;
   lperf::ParsedCommand parsed = parser.Parse(argc, argv);
+
   if (parsed.hasError) {
     std::cerr << parsed.errorMessage << "\n";
     std::cout << "Try:\n  lperf --help"
               << "\n";
     return EXIT_FAILURE;
   }
+
   switch (parsed.command) {
   case lperf::Command::Cpu: {
     lperf::CpuMonitor cpu;
@@ -71,6 +73,7 @@ int main(int argc, char *argv[]) {
   }
   case lperf::Command::Invalid: {
     std::cout << "Invalid command\n";
+
     break;
   }
   default: {
