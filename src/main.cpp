@@ -2,6 +2,7 @@
 #include "common/Help.h"
 #include "common/PrintUtils.h"
 #include "common/Version.h"
+#include "memory/MemoryMonitor.h"
 #include <chrono>
 #include <cstdlib>
 #include <iomanip>
@@ -62,7 +63,9 @@ int main(int argc, char *argv[]) {
     break;
   }
   case lperf::Command::Memory: {
-    std::cout << "Memory command selected\n";
+    lperf::MemoryMonitor mem;
+    const lperf::MemoryInfo info = mem.Collect();
+    lperf::PrintMemoryInfo(info);
     break;
   }
   case lperf::Command::Disk: {
@@ -74,7 +77,7 @@ int main(int argc, char *argv[]) {
     break;
   }
   case lperf::Command::Version: {
-    std::cout << lperf::GetVersion() << "\n";
+    std::cout << "lperf version " << lperf::GetVersion() << "\n";
     break;
   }
   case lperf::Command::Invalid: {
