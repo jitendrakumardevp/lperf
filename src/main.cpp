@@ -2,6 +2,7 @@
 #include "common/Help.h"
 #include "common/PrintUtils.h"
 #include "common/Version.h"
+#include "disk/DiskMonitor.h"
 #include "memory/MemoryMonitor.h"
 #include <chrono>
 #include <cstdlib>
@@ -69,7 +70,9 @@ int main(int argc, char *argv[]) {
     break;
   }
   case lperf::Command::Disk: {
-    std::cout << "Disk command selected\n";
+    lperf::DiskMonitor disk;
+    const lperf::DiskInfo info = disk.Collect();
+    lperf::PrintDiskInfo(info);
     break;
   }
   case lperf::Command::Help: {

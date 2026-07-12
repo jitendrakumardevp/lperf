@@ -3,22 +3,21 @@
 #include <iostream>
 
 namespace {
-std::string FormatMemory(uint64_t kiloBytes) {
+std::string FormatBytes(uint64_t bytes) {
 
   std::ostringstream oss;
 
   oss << std::fixed << std::setprecision(2);
-  if (kiloBytes >= 1024 * 1024) {
-    double gb = static_cast<double>(kiloBytes) / (1024.0 * 1024.0);
+  if (bytes >= 1024 * 1024 * 1024) {
+    double gb = static_cast<double>(bytes) / (1024.0 * 1024.0 * 1024.0);
     oss << gb << " GB";
   } else {
-    double mb = static_cast<double>(kiloBytes) / (1024.0);
+    double mb = static_cast<double>(bytes) / (1024.0 * 1024.0);
 
     oss << mb << " MB";
   }
 
-  std::string text = oss.str();
-  return text;
+  return oss.str();
 }
 } // namespace
 
@@ -42,12 +41,27 @@ void PrintMemoryInfo(const MemoryInfo &info) {
   std::cout << "=================================\n\n";
   std::cout << "Memory Information\n";
   std::cout << "------------------\n";
-  std::cout << "Total Memory : " << FormatMemory(info.memTotal) << '\n';
-  std::cout << "Free Memory  : " << FormatMemory(info.memFree) << '\n';
-  std::cout << "Available    : " << FormatMemory(info.memAvailable) << '\n';
-  std::cout << "Buffers      : " << FormatMemory(info.buffers) << '\n';
-  std::cout << "Cached       : " << FormatMemory(info.cached) << '\n';
-  std::cout << "Swap Total   : " << FormatMemory(info.swapTotal) << '\n';
-  std::cout << "Swap Free    : " << FormatMemory(info.swapFree) << '\n';
+  std::cout << "Total Memory : " << FormatBytes(info.memTotal * 1024) << '\n';
+  std::cout << "Free Memory  : " << FormatBytes(info.memFree * 1024) << '\n';
+  std::cout << "Available    : " << FormatBytes(info.memAvailable * 1024)
+            << '\n';
+  std::cout << "Buffers      : " << FormatBytes(info.buffers * 1024) << '\n';
+  std::cout << "Cached       : " << FormatBytes(info.cached * 1024) << '\n';
+  std::cout << "Swap Total   : " << FormatBytes(info.swapTotal * 1024) << '\n';
+  std::cout << "Swap Free    : " << FormatBytes(info.swapFree * 1024) << '\n';
+}
+
+void PrintDiskInfo(const DiskInfo &info) {
+  std::cout << "Linux Performance Toolkit (lperf)\n";
+  std::cout << "=================================\n\n";
+  std::cout << "Disk Information\n";
+  std::cout << "--------------------\n";
+  std::cout << "Mount Point        : " << info.mountPoint << '\n';
+  std::cout << "Total Space        : " << FormatBytes(info.totalSpace) << '\n';
+  std::cout << "Used Space         : " << FormatBytes(info.usedSpace) << '\n';
+  std::cout << "Available Space    : " << FormatBytes(info.availableSpace)
+            << '\n';
+  std::cout << std::fixed << std::setprecision(2);
+  std::cout << "Usage              : " << info.usedPercent << "%\n";
 }
 } // namespace lperf
