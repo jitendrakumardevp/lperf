@@ -4,6 +4,7 @@
 #include "common/Version.h"
 #include "disk/DiskMonitor.h"
 #include "memory/MemoryMonitor.h"
+#include <algorithm>
 #include <chrono>
 #include <cstdlib>
 #include <iomanip>
@@ -31,11 +32,40 @@ void RunCpuOnce(lperf::CpuMonitor &cpu) {
 
   lperf::PrintCpuInfo(second);
 }
+void RunCpuPerCore(lperf::CpuMonitor &cpu) {
+  const auto first = cpu.CollectAll();
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+  const auto second = cpu.CollectAll();
+
+  const size_t coreCount = std::min(first.size(), second.size());
+
+  std::cout << std::fixed << std::setprecision(2);
+  std::cout << "Linux Performance Toolkit (lperf)\n";
+  std::cout << "=================================\n\n";
+  std::cout << "CPU Usage Per Core"
+            << "\n";
+  std::cout << "------------------"
+            << "\n";
+
+  for (size_t i = 0; i < coreCount; i++) {
+    const double usage = cpu.CalculateUsage(first[i], second[i]);
+    std::cout << "Core " << i << " : " << usage << "%\n";
+  }
+}
+
 void RunCpuWatch(lperf::CpuMonitor &cpu) {
 
   while (true) {
     clearScreen();
     RunCpuOnce(cpu);
+    std::cout << '\n';
+  }
+}
+void RunCpuPerCoreWatch(lperf::CpuMonitor &cpu) {
+  while (true) {
+    clearScreen();
+    RunCpuPerCore(cpu);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     std::cout << '\n';
   }
 }
@@ -56,11 +86,21 @@ int main(int argc, char *argv[]) {
   switch (parsed.command) {
   case lperf::Command::Cpu: {
     lperf::CpuMonitor cpu;
-    if (parsed.watch) {
-      RunCpuWatch(cpu);
+    if (parsed.perCore) {
+      if (parsed.watch) {
+        RunCpuPerCoreWatch(cpu);
+      } else {
+        RunCpuPerCore(cpu);
+      }
+      /// RunCpuPerCoreWatch(cpu);
     } else {
-      RunCpuOnce(cpu);
+      if (parsed.watch) {
+        RunCpuWatch(cpu);
+      } else {
+        RunCpuOnce(cpu);
+      }
     }
+
     break;
   }
   case lperf::Command::Memory: {

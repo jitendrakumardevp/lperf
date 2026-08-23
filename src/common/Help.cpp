@@ -15,10 +15,13 @@ void PrintHelp() {
   std::cout << " -h, --help      Show this help message\n";
   std::cout << " --version       Show application version\n\n";
   std::cout << "CPU Options:\n";
-  std::cout << " --watch    Continuously monitor CPU usage\n\n";
+  std::cout << " --watch     Continuously monitor CPU usage\n";
+  std::cout << " --per-core  Show CPU usage per core\n";
   std::cout << "\nExamples:\n";
   std::cout << "  lperf cpu\n";
   std::cout << "  lperf cpu --watch\n";
+  std::cout << "  lperf cpu --per-core\n";
+  std::cout << "  lperf cpu --per-core --watch\n";
   std::cout << "  lperf --version\n";
   std::cout << "  lperf -h\n\n";
 }

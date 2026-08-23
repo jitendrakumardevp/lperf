@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <vector>
 
 namespace lperf {
 
@@ -17,6 +18,7 @@ struct CpuInfo {
 class CpuMonitor {
 public:
   CpuInfo Collect() const;
+  std::vector<CpuInfo> CollectAll() const;
 
   double CalculateUsage(const CpuInfo &first, const CpuInfo &second) const;
 };

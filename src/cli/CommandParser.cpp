@@ -21,6 +21,15 @@ ParsedCommand CommandParser::Parse(int argc, char *argv[]) const {
 
       if (option == "--watch") {
         result.watch = true;
+      } else if (option == "--per-core") {
+        result.perCore = true;
+        const std::string opWatch = argv[3];
+        if (opWatch == "--watch") {
+          result.watch = true;
+        } else {
+          result.hasError = true;
+          result.errorMessage = "Error: Unknown option '" + option + "'";
+        }
       } else {
         result.hasError = true;
         result.errorMessage = "Error: Unknown option '" + option + "'";
